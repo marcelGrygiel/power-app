@@ -143,6 +143,7 @@ Before confirming a Pro adjustment in the readiness check-in, Stalen previews wh
 | Switzerland | CHF | 29.00 | 4.50 | 69.00 |
 | Canada | CAD | 39.99 | 5.99 | 89.99 |
 | Australia | AUD | 44.99 | 6.99 | 99.99 |
+| India (localized pricing) | INR | 999.00 | 149.00 | 2,499.00 |
 
 The 14-day free trial applies only to the yearly plan for users who have never had a subscription in Stalen. Yearly and monthly plans renew automatically until canceled in Google Play. Lifetime is a single payment with no recurring fee. Exact prices and trial terms are shown in Google Play before purchase (in the US and Canada, sales tax is added at checkout).
 
