@@ -1,33 +1,639 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POWER</title>
-<meta name="description" content="Aplikacja na Androida, która układa plan treningu siłowego i zmienia go razem z Tobą.">
+<title>Stalen — Offline Powerbuilding App for Android (Rule-Based, Not AI)</title>
+<meta name="description" content="Stalen is an offline Android powerbuilding app that builds multi-week strength plans and adapts them with 86 transparent rules for pain, soreness, sleep, fatigue, and equipment — with no account and no internet permission.">
+<link rel="canonical" href="https://marcelgrygiel.github.io/power-app/">
+<link rel="alternate" hreflang="en" href="https://marcelgrygiel.github.io/power-app/">
+<link rel="alternate" hreflang="pl" href="https://marcelgrygiel.github.io/power-app/pl.html">
+<link rel="alternate" hreflang="de" href="https://marcelgrygiel.github.io/power-app/de.html">
+<link rel="alternate" hreflang="x-default" href="https://marcelgrygiel.github.io/power-app/">
+<link rel="alternate" type="text/markdown" title="Stalen LLM summary" href="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stalen">
+<meta property="og:title" content="Stalen — Offline Powerbuilding App for Android">
+<meta property="og:description" content="Multi-week squat, bench, deadlift, and hypertrophy plans that adapt with 86 transparent rules — never AI. Zero account, zero ads, zero internet permission.">
+<meta property="og:url" content="https://marcelgrygiel.github.io/power-app/">
+<meta property="og:image" content="https://marcelgrygiel.github.io/power-app/obrazy/baner-en.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stalen — Offline Powerbuilding App for Android">
+<meta name="twitter:description" content="86 transparent rules adapt your strength plan to pain, soreness, short sleep, fatigue, time, and equipment. Completely offline on Android.">
+<meta name="twitter:image" content="https://marcelgrygiel.github.io/power-app/obrazy/baner-en.png">
 <link rel="icon" href="ikona.png">
 <link rel="stylesheet" href="styl.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Stalen",
+  "alternateName": "Stalen: Strength Training Plan",
+  "url": "https://marcelgrygiel.github.io/power-app/",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": ["en", "pl", "de"],
+  "isAccessibleForFree": true,
+  "description": "Offline Android powerbuilding app that generates multi-week strength and hypertrophy plans and adapts them with 86 transparent, deterministic rules (not AI) for pain, soreness, short sleep, fatigue, time, and equipment.",
+  "image": "https://marcelgrygiel.github.io/power-app/obrazy/baner-en.png",
+  "screenshot": [
+    "https://marcelgrygiel.github.io/power-app/obrazy/en-1.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/en-2.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/en-3.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/en-4.webp"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Stalen",
+    "url": "https://marcelgrygiel.github.io/power-app/"
+  },
+  "featureList": [
+    "86 deterministic coaching rules with visible reasoning (not AI)",
+    "100% offline with zero internet permission, no account, and no ads",
+    "Always-free pain, illness, return-after-break, and over-heavy load protection",
+    "Daily adaptation for soreness, short sleep, fatigue, less time, travel, and equipment swaps (Pro)",
+    "103 built-in exercises with setup, execution steps, and common mistakes",
+    "Native kg and lb plate-per-side calculator and automatic warm-up sets",
+    "CSV workout history import from Hevy and Strong",
+    "9-site body measurements, muscle heat map, PNG/PDF plan export, and JSON backups",
+    "Meet or test-day peaking, weak-point targeting, monthly reports, and 4 widgets (Pro)"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free tier",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "First multi-week plan, workouts, exercise library, Hevy/Strong CSV import, backups, and all injury-protection adaptations."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro Yearly (14-day free trial for new subscribers)",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "description": "Planned Google Play yearly subscription price including a 14-day free trial for new subscribers."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro Monthly",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "description": "Planned Google Play monthly subscription price."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro Lifetime",
+      "price": "69.99",
+      "priceCurrency": "USD",
+      "description": "Planned Google Play one-time purchase with no subscription."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Stalen use AI to build training plans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Stalen uses a deterministic rule engine with 86 explicit coaching rules. Every change runs locally on your phone and shows which rule triggered it and whether it is based on research or a conservative practical threshold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stalen work completely offline without an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stalen has no account, no cloud sync, no ads, and no INTERNET permission — even in the Google Play build. Payments are handled by the Google Play Store app, and Pro keeps working offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is pain protection free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Adapting your workout for pain (from 3/10), illness, returning after a break, or reducing a load that proved too heavy is always free and does not require a subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import my workouts from Hevy or Strong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stalen imports CSV workout exports from Hevy and Strong and uses that history to estimate your starting weights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stalen support pounds as well as kilograms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both kg and lb are supported natively, including real plate-per-side math (for example 45, 35, 25, 10, 5, and 2.5 lb plates) instead of naive metric conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Stalen Pro cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Planned Google Play pricing is 29.99 USD per year (with a 14-day free trial for new subscribers), 4.99 USD per month, or a 69.99 USD one-time lifetime purchase with no subscription. Equivalent target prices are 29.99 / 4.99 / 69.99 EUR and 129 / 19.99 / 299 PLN. Final prices and taxes are shown in Google Play before purchase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stalen work for home gyms or dumbbells only?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can choose a full gym, a home barbell with custom bar weight and plates, dumbbells only, or a custom equipment setup. You can also swap equipment for a single day in Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Stalen handle other sports like running or soccer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You mark your other sport days during setup, and Stalen keeps heavy lower-body sessions away from the day before and the day after those days whenever the schedule allows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Stalen available on iOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Stalen is built exclusively for Android 8.0 and newer (pl.pwrbuild.app)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Stalen a medical device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Stalen does not diagnose, treat, cure, or prevent any medical condition. For medical advice, diagnosis, or treatment, consult a doctor or physical therapist."
+      }
+    }
+  ]
+}
+</script>
 </head>
-<body>
-<header>
-<a class="marka" href="index.html"><img src="ikona.png" alt="" width="40" height="40">POWER</a>
+<body class="landing">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="marka" href="index.html"><img src="ikona.png" alt="Stalen icon: barbell sleeve with red, blue, and yellow plates" width="38" height="38">Stalen</a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#screens">Screens</a>
+      <a href="#adapts">How it adapts</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="index.html" lang="en" aria-current="page">EN</a>
+      <a href="pl.html" lang="pl">PL</a>
+      <a href="de.html" lang="de">DE</a>
+    </div>
+  </div>
 </header>
-<main>
-<article lang="pl">
-<h1>Plan siłowy, który zmienia się razem z Tobą</h1>
-<p>POWER to aplikacja na Androida. Układa plan treningu siłowego i zmienia go, gdy zgłaszasz zakwasy, zmęczenie albo ból. Działa bez internetu i bez konta.</p>
-<p><a href="prywatnosc.html#pl">Polityka prywatności</a><br><a href="regulamin.html#pl">Regulamin</a></p>
-</article>
-<article lang="en">
-<h1>A strength plan that changes with you</h1>
-<p>POWER is an Android app. It builds your strength training plan and changes it when you report soreness, fatigue or pain. It works without the internet and without an account.</p>
-<p><a href="prywatnosc.html#en">Privacy policy</a><br><a href="regulamin.html#en">Terms of service</a></p>
-</article>
-<article lang="de">
-<h1>Ein Kraftplan, der sich mit dir verändert</h1>
-<p>POWER ist eine Android-App. Sie erstellt deinen Krafttrainingsplan und passt ihn an, wenn du Muskelkater, Müdigkeit oder Schmerzen meldest. Sie funktioniert ohne Internet und ohne Konto.</p>
-<p><a href="prywatnosc.html#de">Datenschutzerklärung</a><br><a href="regulamin.html#de">Nutzungsbedingungen</a></p>
-</article>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Android powerbuilding planner &middot; Offline-first</p>
+        <h1>A strength plan that changes with you</h1>
+        <p class="hero-lead">Stalen is an offline Android app that builds multi-week plans for squat, bench press, deadlift, and muscle growth. When you report pain, soreness, short sleep, fatigue, less time, or different equipment, a deterministic engine of 86 transparent rules adjusts the workout — never AI — and shows why.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#adapts">See how it adapts</a>
+          <a class="btn btn-secondary" href="#pricing">Free vs Pro &amp; pricing</a>
+        </div>
+        <p class="status-note">Package <code>pl.pwrbuild.app</code> &middot; Android 8.0 or newer &middot; Preparing for Google Play release &middot; English, Polish, German (kg &amp; lb).</p>
+      </div>
+      <aside class="hero-panel" aria-label="Key facts about Stalen">
+        <img class="hero-banner" src="obrazy/baner-en.png" alt="Barbell with red, blue, and yellow plates, Stalen logo, and tagline A strength plan that changes with you" width="1024" height="500">
+        <dl class="fact-list">
+          <div class="fact-item">
+            <dt>Decision engine</dt>
+            <dd>86 rules</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Exercise library</dt>
+            <dd>103 exercises</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Internet permission</dt>
+            <dd>None (offline)</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Pain protection</dt>
+            <dd>Always free</dd>
+          </div>
+          <div class="fact-item wide">
+            <dt>Data &amp; pricing model</dt>
+            <dd>No account, no ads, CSV import from Hevy &amp; Strong, plus a one-time lifetime option.</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screens" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Inside the app</h2>
+        <p>Every adjustment shows what changed before you start lifting — from a six-week block down to the exact plates on each side of the bar.</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="obrazy/en-1.webp" alt="Stalen 6-week plan screen showing weekly sets bar chart and week three workouts" width="540" height="960" loading="lazy">
+          <figcaption><strong>6-week training plan</strong>Exercises, sets, RPE targets, and weekly wave tailored to your schedule.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/en-2.webp" alt="Stalen Today screen after reporting 5 hours of sleep and soreness, showing lighter loads and 6 fewer sets" width="540" height="960" loading="lazy">
+          <figcaption><strong>Adapts to sleep &amp; soreness</strong>Lighter work and fewer sets after short sleep or severe soreness (Pro).</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/en-3.webp" alt="Stalen knee pain adaptation screen dropping exercises that load the knee while keeping the rest" width="540" height="960" loading="lazy">
+          <figcaption><strong>Pain protection is free</strong>Exercises loading a painful joint drop out while the rest of the session stays.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/en-4.webp" alt="Stalen Guided workout screen with 270 lb squat, plates per side, and rest timer" width="540" height="960" loading="lazy">
+          <figcaption><strong>Guided sets &amp; plate math</strong>Native kg and lb plates per side, warm-ups, RPE slider, and rest timer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="for-whom" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Who Stalen is built for</h2>
+        <p>Designed around realistic strength training — from a first year in the gym to peaking for a powerlifting meet.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Powerbuilding: strength and size together</h3>
+          <p>Balances squat, bench press, and deadlift progression with muscle-building volume across 2 to 6 days per week, from 45 minutes per session. Choose balanced, strength-first, or hypertrophy-first priorities and up to two focus muscle groups.</p>
+        </article>
+        <article class="card">
+          <h3>Real-life autoregulation without black-box AI</h3>
+          <p>Sleep five hours, hit a busy gym, or feel knee pain? Stalen updates today's session using 86 explicit rules — never generative AI — and tells you exactly what changed, which rule applied, and what it rests on.</p>
+        </article>
+        <article class="card">
+          <h3>Offline privacy and no forced subscription</h3>
+          <p>Everything stays on your phone. There is no account, no cloud sync, no ads, and zero internet permission even in Google Play. You can keep using the core app free or buy Pro once for life.</p>
+        </article>
+        <article class="card">
+          <h3>Home gyms, dumbbells, and other sports</h3>
+          <p>Train in a full gym, with a home barbell (custom bar weight and plates), with dumbbells only, or with custom equipment. Mark running, soccer, or combat sport days so heavy lower-body work stays away from them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="adapts" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>How the 86-rule engine adapts your plan</h2>
+        <p>Stalen evaluates every decision locally in a strict five-step priority order. Injury protection always runs first and is always free.</p>
+      </div>
+      <ol class="priority-list" aria-label="Rule priority order">
+        <li class="priority-step safety">
+          <span class="priority-num">1</span>
+          <strong>Safety &amp; pain</strong>
+          <span>Pain, illness, return after a break, and over-heavy loads come first.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">2</span>
+          <strong>Your settings</strong>
+          <span>Days, time, equipment, sport schedule, experience, and goal.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">3</span>
+          <strong>Main lifts</strong>
+          <span>Squat, bench, deadlift wave, RPE targets, weak points, and peaking.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">4</span>
+          <strong>Weekly sets</strong>
+          <span>Set volume per muscle group adjusted by progress and soreness.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">5</span>
+          <strong>Rest</strong>
+          <span>Recovery spacing and rest timer targets between sessions and sets.</span>
+        </li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>What you report</th>
+              <th>What Stalen changes</th>
+              <th>Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head">Mild soreness</td>
+              <td>Nothing; mild soreness usually clears during warm-up.</td>
+              <td><span class="tag tag-free">Free</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Moderate or severe soreness</td>
+              <td>More reps in reserve for that muscle group; severe soreness also drops a set.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Sleep under 6 hours</td>
+              <td>Main lifts capped at RPE 7, no singles, and no max tests.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Low energy</td>
+              <td>One fewer set on accessory exercises; exhaustion also lightens main lifts.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Less time today</td>
+              <td>Builds a shorter session while keeping the main lifts.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Pain (from 3/10)</td>
+              <td>Drops exercises loading the painful spot, keeps the rest, and offloads that area in the plan.</td>
+              <td><span class="tag tag-free">Free</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Different equipment for one day</td>
+              <td>Swaps only exercises missing equipment today; shifts a heavy main lift if needed.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Illness, break return, or too-heavy load</td>
+              <td>Switches to a calmer plan and automatically adjusts working weight down.</td>
+              <td><span class="tag tag-free">Free</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Several bad days or block stall</td>
+              <td>Proposes fewer sets or a lighter deload week.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Lift stalled for two blocks</td>
+              <td>Proposes an extra set or a lift variation (holding strength on a cut counts as success).</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Travel or missed workouts</td>
+              <td>Shifts the week or rebuilds the day layout around your schedule.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Before confirming a change in check-in, Pro shows exactly what changes (first set weight and max RPE of a main lift, total sets, and estimated duration). Plan-wide changes always ask first and most can be undone in the change log.</p>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Built for the session and the months around it</h2>
+        <p>Fast to use between sets, thorough when reviewing progress across blocks.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <h3>During your workout</h3>
+          <ul class="feature-list">
+            <li><strong>Two modes:</strong> <span>Guided (one set per screen) and List (full exercise table).</span></li>
+            <li><strong>Native plate math:</strong> <span>Counts plates per side for real kg and lb sets (e.g. 225 lb from real plates, not naive conversion).</span></li>
+            <li><strong>Automatic warm-ups:</strong> <span>Calculated directly from your working weight.</span></li>
+            <li><strong>Screen-off rest timer:</strong> <span>Runs reliably with the screen off (with live progress support on Android 16 devices).</span></li>
+            <li><strong>103 built-in exercises:</strong> <span>Searchable library with setup, step-by-step form, and common mistakes.</span></li>
+            <li><strong>Frictionless editing:</strong> <span>Instant reordering when a machine is taken, RPE slider, uncheck in place, swipe left to delete with Undo.</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Between workouts</h3>
+          <ul class="feature-list">
+            <li><strong>Hevy &amp; Strong import:</strong> <span>Bring in existing CSV logs so starting weights come from your real history.</span></li>
+            <li><strong>Progress &amp; body tracking:</strong> <span>Estimated 1RM, workout calendar, best-set charts, notes, body weight, and 9-site measurements (cm or in).</span></li>
+            <li><strong>Muscle balance map:</strong> <span>Front and back heat map plus a 6-group balance hexagon for planned, weekly, and monthly sets.</span></li>
+            <li><strong>Share &amp; back up:</strong> <span>Export weekly plans as PNG or PDF (optional weights) and save manual or automatic JSON backups locally.</span></li>
+            <li><strong>Long-term planning <span class="tag tag-pro">Pro</span>:</strong> <span>Next blocks from your results, meet/test-day peaking, weak-point targeting, and per-muscle volume learning.</span></li>
+            <li><strong>Reports &amp; widgets <span class="tag tag-pro">Pro</span>:</strong> <span>Monthly comparison reports and 4 light/dark home-screen widgets (Today, Week, Muscles, Estimated 1RM).</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>How Stalen compares</h2>
+        <p>Different lifters need different tools. Here is where Stalen fits — and where another app makes more sense.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>Stalen</th>
+              <th>Workout loggers (e.g., Hevy, Strong)</th>
+              <th>Typical cloud coaching apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head">Primary focus</td>
+              <td>Generates and adapts a multi-week powerbuilding plan</td>
+              <td>Records workouts you write or choose yourself</td>
+              <td>Generates plans and workouts in the cloud</td>
+            </tr>
+            <tr>
+              <td class="row-head">Internet &amp; account</td>
+              <td>No internet, no account, no cloud</td>
+              <td>Usually requires account and cloud sync</td>
+              <td>Usually requires account and internet</td>
+            </tr>
+            <tr>
+              <td class="row-head">Decision transparency</td>
+              <td>86 explicit rules with visible reason &amp; basis</td>
+              <td>Manual decisions by the user</td>
+              <td>Often black-box or AI-branded</td>
+            </tr>
+            <tr>
+              <td class="row-head">Pain protection</td>
+              <td>Always free (drops loading lifts from 3/10 pain)</td>
+              <td>Manual changes by the user</td>
+              <td>Varies; often behind subscription</td>
+            </tr>
+            <tr>
+              <td class="row-head">Pricing model</td>
+              <td>Free core + yearly/monthly + lifetime option</td>
+              <td>Free tier + subscription</td>
+              <td>Usually subscription-only</td>
+            </tr>
+            <tr>
+              <td class="row-head">Platform &amp; extras</td>
+              <td>Android 8.0+ only; no social feed or calories</td>
+              <td>Android &amp; iOS; often social features</td>
+              <td>Usually Android &amp; iOS; cloud extras</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="honest-box">
+        <h3>Where Stalen is not the right fit</h3>
+        <p>Skip Stalen if you need an iOS app, want friend leaderboards or cloud sync across devices, track calories and macros, want an AI chat coach, or need medical diagnosis or rehab programming.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Free version and Stalen Pro</h2>
+        <p>Safety and the full core experience stay free. Planned Google Play prices below include a one-time lifetime option with no subscription.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card featured">
+          <div class="price-label"><span>Yearly</span><span class="tag tag-pro">14-day trial</span></div>
+          <div class="price-value">$29.99</div>
+          <p class="price-sub">29.99 EUR &middot; 129 PLN per year. Free 14-day trial for new subscribers only.</p>
+        </article>
+        <article class="price-card">
+          <div class="price-label"><span>Monthly</span></div>
+          <div class="price-value">$4.99</div>
+          <p class="price-sub">4.99 EUR &middot; 19.99 PLN per month. Auto-renews until canceled in Google Play.</p>
+        </article>
+        <article class="price-card">
+          <div class="price-label"><span>Lifetime</span><span class="tag tag-free">One-time</span></div>
+          <div class="price-value">$69.99</div>
+          <p class="price-sub">69.99 EUR &middot; 299 PLN once. All Pro features with no recurring charge.</p>
+        </article>
+      </div>
+      <div class="split-grid">
+        <article class="card">
+          <h3>Always free</h3>
+          <ul class="feature-list">
+            <li>First full multi-week plan from 6 short questions</li>
+            <li>Guided &amp; List workouts, warm-ups, plate math, rest timer</li>
+            <li>103-exercise library, Hevy/Strong CSV import, logging &amp; edits</li>
+            <li>Muscle map, 9-site measurements, PNG/PDF share, JSON backups</li>
+            <li><strong>All injury protection:</strong> pain (3/10+), illness, break return, and too-heavy load adjustments</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Stalen Pro <span class="tag tag-pro">Pro</span></h3>
+          <ul class="feature-list">
+            <li>Daily adaptation to soreness, short sleep, low energy, less time, travel, and 1-day equipment swaps</li>
+            <li>Next training blocks generated from your completed results</li>
+            <li>Competition or test-day peaking timeline</li>
+            <li>Weak-point targeting and per-muscle set volume learning</li>
+            <li>Monthly comparison reports and 4 home-screen widgets</li>
+          </ul>
+        </article>
+      </div>
+      <p class="table-note">Google Play displays the exact price, currency, and trial terms before purchase (in the US and Canada, sales tax is added at checkout). Target prices in other currencies: 24.99 / 3.99 / 59.99 GBP, 29 / 4.50 / 69 CHF, 39.99 / 5.99 / 89.99 CAD, 44.99 / 6.99 / 99.99 AUD.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently asked questions</h2>
+        <p>Plain answers about how Stalen works, what it costs, and what stays on your phone.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does Stalen use AI to build training plans?</summary>
+          <div class="faq-answer"><p>No. Stalen uses a deterministic rule engine with 86 explicit coaching rules. Every change runs locally on your phone and shows which rule triggered it and whether it is based on research or a conservative practical threshold.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Stalen work completely offline without an account?</summary>
+          <div class="faq-answer"><p>Yes. Stalen has no account, no cloud sync, no ads, and no INTERNET permission — even in the Google Play build. Payments are handled by the Google Play Store app, and Pro keeps working offline.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is pain protection free?</summary>
+          <div class="faq-answer"><p>Yes. Adapting your workout for pain (from 3/10), illness, returning after a break, or reducing a load that proved too heavy is always free and does not require a subscription.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I import my workouts from Hevy or Strong?</summary>
+          <div class="faq-answer"><p>Yes. Stalen imports CSV workout exports from Hevy and Strong and uses that history to estimate your starting weights.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Stalen support pounds as well as kilograms?</summary>
+          <div class="faq-answer"><p>Yes. Both kg and lb are supported natively, including real plate-per-side math (for example 45, 35, 25, 10, 5, and 2.5 lb plates) instead of naive metric conversion.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How much does Stalen Pro cost?</summary>
+          <div class="faq-answer"><p>Planned Google Play pricing is 29.99 USD per year (with a 14-day free trial for new subscribers), 4.99 USD per month, or a 69.99 USD one-time lifetime purchase with no subscription. Equivalent target prices are 29.99 / 4.99 / 69.99 EUR and 129 / 19.99 / 299 PLN. Final prices and taxes are shown in Google Play before purchase.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Stalen work for home gyms or dumbbells only?</summary>
+          <div class="faq-answer"><p>Yes. You can choose a full gym, a home barbell with custom bar weight and plates, dumbbells only, or a custom equipment setup. You can also swap equipment for a single day in Pro.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How does Stalen handle other sports like running or soccer?</summary>
+          <div class="faq-answer"><p>You mark your other sport days during setup, and Stalen keeps heavy lower-body sessions away from the day before and the day after those days whenever the schedule allows.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Stalen available on iOS?</summary>
+          <div class="faq-answer"><p>No. Stalen is built exclusively for Android 8.0 and newer (pl.pwrbuild.app).</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Stalen a medical device?</summary>
+          <div class="faq-answer"><p>No. Stalen does not diagnose, treat, cure, or prevent any medical condition. For medical advice, diagnosis, or treatment, consult a doctor or physical therapist.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html"><img src="ikona.png" alt="" width="32" height="32">Stalen</a>
+        <p>Offline powerbuilding planner for Android (<code>pl.pwrbuild.app</code>). Built on 86 transparent coaching rules — no AI, no account, no ads.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Documents</h3>
+        <ul class="footer-links">
+          <li><a href="prywatnosc.html#en">Privacy policy</a></li>
+          <li><a href="regulamin.html#en">Terms of service</a></li>
+          <li><a href="llms.txt">llms.txt (AI summary)</a></li>
+          <li><a href="llms-full.txt">llms-full.txt (Full facts)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Languages</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" lang="en" aria-current="page">English (US)</a></li>
+          <li><a href="pl.html" lang="pl">Polski</a></li>
+          <li><a href="de.html" lang="de">Deutsch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>Stalen is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a doctor or physical therapist for medical advice.</p>
+      <p>Typography: <a href="fonts/OFL-SofiaSans.txt">Sofia Sans (SIL Open Font License)</a>. Updated December 29, 2026.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

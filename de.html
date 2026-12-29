@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stalen — Offline-Powerbuilding-App für Android (Regeln statt KI)</title>
+<meta name="description" content="Stalen ist eine Offline-Powerbuilding-App für Android. Sie erstellt deinen Plan für Kraft und Muskeln und passt ihn mit 86 klaren Regeln an Schmerzen, Muskelkater, Schlaf und Müdigkeit an — ohne Konto und ohne KI.">
+<link rel="canonical" href="https://marcelgrygiel.github.io/power-app/de.html">
+<link rel="alternate" hreflang="en" href="https://marcelgrygiel.github.io/power-app/">
+<link rel="alternate" hreflang="pl" href="https://marcelgrygiel.github.io/power-app/pl.html">
+<link rel="alternate" hreflang="de" href="https://marcelgrygiel.github.io/power-app/de.html">
+<link rel="alternate" hreflang="x-default" href="https://marcelgrygiel.github.io/power-app/">
+<link rel="alternate" type="text/markdown" title="Stalen Zusammenfassung für KI-Modelle" href="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stalen">
+<meta property="og:title" content="Stalen — Ein Kraftplan für Android, der sich mit dir verändert">
+<meta property="og:description" content="Mehrwöchige Pläne für Kniebeuge, Bankdrücken, Kreuzheben und Muskelaufbau. 86 transparente Regeln statt KI. Ohne Konto, Werbung und Internet.">
+<meta property="og:url" content="https://marcelgrygiel.github.io/power-app/de.html">
+<meta property="og:image" content="https://marcelgrygiel.github.io/power-app/obrazy/baner-de.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stalen — Offline-Krafttrainingsplan für Android">
+<meta name="twitter:description" content="86 klare Regeln passen deinen Plan an Schmerzen, Muskelkater, wenig Schlaf, Zeitmangel und Ausrüstung an. Komplett offline.">
+<meta name="twitter:image" content="https://marcelgrygiel.github.io/power-app/obrazy/baner-de.png">
+<link rel="icon" href="ikona.png">
+<link rel="stylesheet" href="styl.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Stalen",
+  "alternateName": "Stalen: Krafttrainingsplan",
+  "url": "https://marcelgrygiel.github.io/power-app/de.html",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": ["de", "en", "pl"],
+  "isAccessibleForFree": true,
+  "description": "Offline-Powerbuilding-App für Android, die mehrwöchige Pläne für Kraft und Muskelaufbau erstellt und sie mit 86 transparenten Regeln (ohne KI) an Schmerzen, Muskelkater, wenig Schlaf, Müdigkeit, Zeitmangel und Ausrüstung anpasst.",
+  "image": "https://marcelgrygiel.github.io/power-app/obrazy/baner-de.png",
+  "screenshot": [
+    "https://marcelgrygiel.github.io/power-app/obrazy/de-1.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/de-2.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/de-3.webp",
+    "https://marcelgrygiel.github.io/power-app/obrazy/de-4.webp"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Stalen",
+    "url": "https://marcelgrygiel.github.io/power-app/de.html"
+  },
+  "featureList": [
+    "86 transparente Trainingsregeln mit sichtbarer Begründung (keine KI)",
+    "Vollständig offline, ohne Internet-Berechtigung, Konto und Werbung",
+    "Dauerhaft kostenloser Schutz bei Schmerzen (ab 3/10), Krankheit, Pause und zu hohem Gewicht",
+    "Tägliche Anpassung an Muskelkater, Schlaf, Müdigkeit, Zeitmangel, Reisen und Geräte (Pro)",
+    "103 Übungen mit Aufbau, Schritt-für-Schritt-Ausführung und typischen Fehlern",
+    "Scheibenrechner pro Seite in kg und lb sowie automatische Aufwärmsätze",
+    "CSV-Import aus Hevy und Strong",
+    "9 Körperumfänge, Muskelkarte, PNG/PDF-Export und lokale JSON-Backups",
+    "Wettkampf-/Testtag-Planung, Schwachpunkt-Fokus, Monatsbericht und 4 Widgets (Pro)"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Gratisversion",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "description": "Erster mehrwöchiger Plan, Training, 103 Übungen, CSV-Import aus Hevy/Strong, Backups und der komplette Verletzungsschutz."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro jährlich (14 Tage kostenlos testen)",
+      "price": "29.99",
+      "priceCurrency": "EUR",
+      "description": "Geplanter Jahrespreis in Google Play mit 14-tägiger Testphase für neue Abonnenten."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro monatlich",
+      "price": "4.99",
+      "priceCurrency": "EUR",
+      "description": "Geplanter Monatspreis in Google Play."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stalen Pro für immer",
+      "price": "69.99",
+      "priceCurrency": "EUR",
+      "description": "Geplante Einmalzahlung in Google Play ohne Abo."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Nutzt Stalen KI für den Trainingsplan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Stalen erstellt und ändert deinen Plan lokal auf dem Handy mit 86 klaren Trainingsregeln. Bei jeder Änderung siehst du, was anders ist, welche Regel greift und ob sie auf Forschung oder einem vorsichtigen Erfahrungswert beruht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert Stalen komplett offline und ohne Konto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Die App hat kein Konto, keine Cloud, keine Werbung und keine Internet-Berechtigung — auch nicht in der Google-Play-Version. Zahlungen laufen über Google Play, danach funktioniert Pro ebenfalls offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist der Schutz bei Schmerzen kostenlos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Anpassungen bei Schmerzen (ab 3/10), Krankheit, Wiedereinstieg nach einer Pause oder zu hohem Gewicht sind dauerhaft kostenlos und brauchen kein Abo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich mein Tagebuch aus Hevy oder Strong importieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Stalen liest CSV-Exporte aus Hevy und Strong ein und berechnet daraus deine Startgewichte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Unterstützt Stalen sowohl Kilogramm als auch Pfund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Beide Einheiten funktionieren nativ inklusive echtem Scheibenrechner pro Seite (zum Beispiel 225 lb aus Scheiben mit 45, 35, 25, 10, 5 und 2,5 lb) statt einfacher Umrechnung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kostet Stalen Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Geplante Preise in Google Play sind 29,99 EUR pro Jahr (14 Tage kostenlos testen für neue Abonnenten), 4,99 EUR pro Monat oder 69,99 EUR einmalig für immer ohne Abo. Zielpreise in USD und PLN sind 29,99 / 4,99 / 69,99 USD sowie 129 / 19,99 / 299 PLN. Den genauen Preis zeigt Google Play vor dem Kauf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Klappt Stalen auch im Home-Gym oder nur mit Kurzhanteln?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Du kannst zwischen vollem Studio, Langhantel zu Hause (Stange und Scheiben frei einstellbar), nur Kurzhanteln und eigener Ausrüstung wählen. In Pro lässt sich die Ausrüstung auch für einen einzelnen Tag ändern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berücksichtigt Stalen anderen Sport wie Laufen oder Fußball?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Du markierst deine Sporttage in der Einrichtung, und Stalen hält schwere Beintage nach Möglichkeit vom Tag davor und danach fern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es Stalen für iOS (iPhone)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Stalen gibt es ausschließlich für Android 8.0 und neuer (pl.pwrbuild.app)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Stalen ein Medizinprodukt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Stalen diagnostiziert, behandelt, heilt und verhindert keine Krankheiten. Wende dich für medizinischen Rat, Diagnose oder Behandlung an medizinisches Fachpersonal."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="landing">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="marka" href="de.html"><img src="ikona.png" alt="Stalen-Symbol: Hantelstange mit roter, blauer und gelber Scheibe" width="38" height="38">Stalen</a>
+    <nav class="site-nav" aria-label="Bereiche">
+      <a href="#einblicke">Einblicke</a>
+      <a href="#anpassung">Anpassung</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#vergleich">Vergleich</a>
+      <a href="#preise">Preise</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache">
+      <a href="index.html" lang="en">EN</a>
+      <a href="pl.html" lang="pl">PL</a>
+      <a href="de.html" lang="de" aria-current="page">DE</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Powerbuilding-Planer für Android &middot; Komplett offline</p>
+        <h1>Ein Kraftplan, der sich mit dir verändert</h1>
+        <p class="hero-lead">Stalen ist eine Offline-App für Android, die mehrwöchige Pläne für Kniebeuge, Bankdrücken, Kreuzheben und Muskelaufbau erstellt. Wenn du Schmerzen, Muskelkater, wenig Schlaf, Müdigkeit, Zeitmangel oder andere Ausrüstung meldest, passt ein Regel-Algorithmus mit 86 transparenten Regeln — keine KI — das Training an und zeigt warum.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#anpassung">Wie die Anpassung läuft</a>
+          <a class="btn btn-secondary" href="#preise">Gratis und Pro</a>
+        </div>
+        <p class="status-note">Paket <code>pl.pwrbuild.app</code> &middot; Android 8.0 oder neuer &middot; In Vorbereitung für Google Play &middot; Deutsch, Englisch, Polnisch (kg und lb).</p>
+      </div>
+      <aside class="hero-panel" aria-label="Wichtige Fakten zu Stalen">
+        <img class="hero-banner" src="obrazy/baner-de.png" alt="Langhantel mit roter, blauer und gelber Scheibe, Logo Stalen und Satz Ein Kraftplan, der sich mit dir verändert" width="1024" height="500">
+        <dl class="fact-list">
+          <div class="fact-item">
+            <dt>Regel-Engine</dt>
+            <dd>86 Regeln</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Übungsdatenbank</dt>
+            <dd>103 Übungen</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Internetzugriff</dt>
+            <dd>Keiner (offline)</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Schmerzschutz</dt>
+            <dd>Immer gratis</dd>
+          </div>
+          <div class="fact-item wide">
+            <dt>Daten &amp; Kaufmodell</dt>
+            <dd>Kein Konto, keine Werbung, CSV-Import aus Hevy &amp; Strong sowie einmalige Kaufoption.</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="einblicke" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Einblick in die App</h2>
+        <p>Bei jeder Änderung siehst du vor dem ersten Satz genau, was anders ist — vom sechswöchigen Block bis zu den Scheiben pro Seite.</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="obrazy/de-1.webp" alt="Sechs-Wochen-Plan in Stalen mit Balkendiagramm der Sätze pro Woche" width="540" height="960" loading="lazy">
+          <figcaption><strong>6-Wochen-Plan</strong>Übungen, Sätze, RPE und Wochenverlauf passend zu deiner Zeit.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/de-2.webp" alt="Heute-Ansicht in Stalen nach fünf Stunden Schlaf und Muskelkater mit leichteren Gewichten" width="540" height="960" loading="lazy">
+          <figcaption><strong>Passt sich Schlaf &amp; Kater an</strong>Leichter und weniger Sätze nach kurzer Nacht oder starkem Muskelkater (Pro).</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/de-3.webp" alt="Ansicht bei Knieschmerzen in Stalen mit entfernten Übungen" width="540" height="960" loading="lazy">
+          <figcaption><strong>Schmerzschutz kostenlos</strong>Belastende Übungen fallen weg, der Rest vom Training bleibt erhalten.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="obrazy/de-4.webp" alt="Geführtes Training in Stalen mit Scheiben pro Seite und Pausentimer" width="540" height="960" loading="lazy">
+          <figcaption><strong>Geführt &amp; Scheibenrechner</strong>Echte Scheiben in kg und lb, Aufwärmen, RPE-Regler und Pausentimer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="fuer-wen" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Für wen Stalen gemacht ist</h2>
+        <p>Gemacht für echtes Krafttraining — vom ersten Jahr im Studio bis zum Wettkampf oder Testtag.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Powerbuilding: Kraft und Muskeln zusammen</h3>
+          <p>Verbindet Fortschritt in Kniebeuge, Bankdrücken und Kreuzheben mit Muskelaufbau. Von 2 bis 6 Tagen pro Woche, ab 45 Minuten pro Einheit, mit Fokus auf Balance, Kraft oder Muskelaufbau.</p>
+        </article>
+        <article class="card">
+          <h3>Anpassung an den Alltag ohne KI-Blackbox</h3>
+          <p>Wenig Schlaf, besetztes Gerät oder Knieschmerz? Stalen passt dein Training mit 86 klaren Regeln an — ohne generative KI — und nennt bei jeder Änderung den Grund.</p>
+        </article>
+        <article class="card">
+          <h3>Datenschutz offline und ohne Abo-Zwang</h3>
+          <p>Alle Daten bleiben auf deinem Handy. Kein Konto, keine Cloud, keine Werbung und keine Internet-Berechtigung in Google Play. Die Basis bleibt gratis, Pro gibt es auch einmalig für immer.</p>
+        </article>
+        <article class="card">
+          <h3>Home-Gym, Kurzhanteln und anderer Sport</h3>
+          <p>Funktioniert im Studio, mit eigener Langhantel zu Hause, nur mit Kurzhanteln oder eigenem Set. Lauf-, Fußball- oder Kampfsporttage bleiben nach Möglichkeit frei von schweren Beintagen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="anpassung" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Wie die 86 Regeln dein Training anpassen</h2>
+        <p>Jede Entscheidung läuft lokal in fester Reihenfolge aus fünf Stufen. Sicherheit und Schmerzen stehen immer ganz oben und sind kostenlos.</p>
+      </div>
+      <ol class="priority-list" aria-label="Reihenfolge der Regeln">
+        <li class="priority-step safety">
+          <span class="priority-num">1</span>
+          <strong>Sicherheit &amp; Schmerz</strong>
+          <span>Schmerzen, Krankheit, Wiedereinstieg und zu hohes Gewicht gehen vor.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">2</span>
+          <strong>Einstellungen</strong>
+          <span>Tage, Zeit, Ausrüstung, Sporttage, Erfahrung und Ziel.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">3</span>
+          <strong>Grundübungen</strong>
+          <span>Steigerung, RPE-Ziele, Schwachpunkte und Wettkampf-Taper.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">4</span>
+          <strong>Satzvolumen</strong>
+          <span>Wochensätze pro Muskel, angepasst aus Fortschritt und Muskelkater.</span>
+        </li>
+        <li class="priority-step">
+          <span class="priority-num">5</span>
+          <strong>Erholung</strong>
+          <span>Regeneration zwischen Einheiten und Pausen zwischen Sätzen.</span>
+        </li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Was du meldest</th>
+              <th>Was Stalen ändert</th>
+              <th>Stufe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head">Leichter Muskelkater</td>
+              <td>Nichts, er verschwindet meist beim Aufwärmen.</td>
+              <td><span class="tag tag-free">Gratis</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Deutlicher oder starker Kater</td>
+              <td>Mehr Reserven für diesen Muskel, bei starkem Kater ein Satz weniger.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Weniger als 6 h Schlaf</td>
+              <td>Grundübungen höchstens RPE 7, keine Singles und kein Maximalkrafttest.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Wenig Energie</td>
+              <td>Ein Satz weniger bei Nebenübungen; bei Erschöpfung auch leichtere Grundübungen.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Heute wenig Zeit</td>
+              <td>Kürzeres Training, die Grundübungen bleiben erhalten.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Schmerzen (ab 3/10)</td>
+              <td>Übungen für die schmerzende Stelle fallen weg, der Rest bleibt, der Plan entlastet sie.</td>
+              <td><span class="tag tag-free">Gratis</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Andere Ausrüstung für 1 Tag</td>
+              <td>Tauscht nur Übungen ohne passendes Gerät und verschiebt bei Bedarf eine schwere Übung.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Krankheit, Pause oder zu schwer</td>
+              <td>Ruhigerer Plan und automatisch niedrigeres Arbeitsgewicht.</td>
+              <td><span class="tag tag-free">Gratis</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Mehrere schwache Tage / Stillstand</td>
+              <td>Vorschlag für weniger Sätze oder eine leichtere Deload-Woche.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Grundübung steht seit 2 Blöcken</td>
+              <td>Vorschlag für einen extra Satz oder eine Variante (Gewicht halten in der Diät zählt als Erfolg).</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">Reise oder verpasstes Training</td>
+              <td>Verschiebt die Woche oder baut den Wochenplan passend um.</td>
+              <td><span class="tag tag-pro">Pro</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Vor dem Bestätigen zeigt Pro beim Check-in genau, was sich ändert (Gewicht des ersten Satzes, maximales RPE, Sätze und Dauer). Änderungen am ganzen Plan sind immer ein Vorschlag und meist im Änderungsprotokoll rückgängig zu machen.</p>
+    </div>
+  </section>
+
+  <section id="funktionen" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Für dein Training und die Monate danach</h2>
+        <p>Schnell zwischen den Sätzen, übersichtlich beim Auswerten ganzer Trainingsblöcke.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <h3>Im Training</h3>
+          <ul class="feature-list">
+            <li><strong>Zwei Ansichten:</strong> <span>„Geführt“ (ein Satz pro Bildschirm) und „Liste“ (alle Übungen als Tabelle).</span></li>
+            <li><strong>Scheiben pro Seite:</strong> <span>Echte Berechnung in kg und lb (z. B. 225 lb aus echten Scheiben, keine Umrechnung).</span></li>
+            <li><strong>Automatisches Aufwärmen:</strong> <span>Passend zu deinem Arbeitsgewicht berechnet.</span></li>
+            <li><strong>Timer bei Display aus:</strong> <span>Läuft zuverlässig im Hintergrund (ab Android 16 auch als Live-Fortschritt).</span></li>
+            <li><strong>103 Übungen inklusive:</strong> <span>Durchsuchbare Datenbank mit Aufbau, Ausführung und typischen Fehlern.</span></li>
+            <li><strong>Schnelle Anpassung:</strong> <span>Reihenfolge ändern bei besetztem Gerät, RPE-Regler, Abhaken zurücknehmen und Löschen mit Rückgängig.</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Zwischen den Trainings</h3>
+          <ul class="feature-list">
+            <li><strong>Hevy- &amp; Strong-Import:</strong> <span>CSV-Dateien einlesen und Startgewichte aus deinem echten Tagebuch ableiten.</span></li>
+            <li><strong>Fortschritt &amp; Körper:</strong> <span>Geschätztes 1RM, Kalender, Bestwerte, Notizen, Körpergewicht und 9 Umfänge (cm oder Zoll).</span></li>
+            <li><strong>Muskelkarte:</strong> <span>Vorder- und Rückseite sowie ein Sechseck für Plan, Woche und Monat.</span></li>
+            <li><strong>Teilen &amp; Backups:</strong> <span>Wochenplan als PNG oder PDF (Gewichte optional) sowie manuelle und automatische JSON-Backups.</span></li>
+            <li><strong>Langzeitplanung <span class="tag tag-pro">Pro</span>:</strong> <span>Folgeblöcke aus deinen Ergebnissen, Wettkampf-Taper, Schwachpunkt-Fokus und Satzvolumen pro Muskel.</span></li>
+            <li><strong>Berichte &amp; Widgets <span class="tag tag-pro">Pro</span>:</strong> <span>Monatsbericht und 4 Widgets für den Startbildschirm (Heute, Woche, Muskeln, 1RM).</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="vergleich" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ehrlicher Vergleich</h2>
+        <p>Nicht jeder braucht dieselbe App. Hier siehst du, wo Stalen stark ist — und wann etwas anderes besser passt.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kriterium</th>
+              <th>Stalen</th>
+              <th>Tracker (z. B. Hevy, Strong)</th>
+              <th>Typische Cloud-Coaching-Apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head">Schwerpunkt</td>
+              <td>Erstellt und steuert deinen Powerbuilding-Plan</td>
+              <td>Zeichnet vor allem eigene Trainings auf</td>
+              <td>Erstellt Pläne und Trainings in der Cloud</td>
+            </tr>
+            <tr>
+              <td class="row-head">Internet &amp; Konto</td>
+              <td>Kein Internet, kein Konto, keine Cloud</td>
+              <td>Meist mit Konto und Cloud-Sync</td>
+              <td>Meist Konto und Internet nötig</td>
+            </tr>
+            <tr>
+              <td class="row-head">Nachvollziehbarkeit</td>
+              <td>86 klare Regeln mit sichtbarer Begründung</td>
+              <td>Manuelle Entscheidungen durch dich</td>
+              <td>Oft Blackbox oder als „KI“ vermarktet</td>
+            </tr>
+            <tr>
+              <td class="row-head">Schmerzschutz</td>
+              <td>Dauerhaft gratis (entlastet ab 3/10 Schmerz)</td>
+              <td>Manuelle Anpassung durch dich</td>
+              <td>Unterschiedlich, oft im Abo</td>
+            </tr>
+            <tr>
+              <td class="row-head">Preismodell</td>
+              <td>Gratis-Basis + Abo oder Einmalkauf</td>
+              <td>Gratis-Basis + Abo</td>
+              <td>Meist nur Abo</td>
+            </tr>
+            <tr>
+              <td class="row-head">Plattform &amp; Extras</td>
+              <td>Nur Android 8.0+; kein Feed, keine Kalorien</td>
+              <td>Android &amp; iOS; oft Social-Features</td>
+              <td>Meist Android &amp; iOS; Cloud-Extras</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="honest-box">
+        <h3>Wann Stalen nicht passt</h3>
+        <p>Lass Stalen aus, wenn du iOS brauchst, Ranglisten und Freundes-Feeds möchtest, Kalorien zählst, einen KI-Chat suchst oder medizinische Diagnose bzw. Reha-Pläne benötigst.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gratisversion und Stalen Pro</h2>
+        <p>Verletzungsschutz und dein erster kompletter Plan bleiben kostenlos. Die geplanten Google-Play-Preise enthalten auch eine Einmalzahlung.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card featured">
+          <div class="price-label"><span>Jährlich</span><span class="tag tag-pro">14 Tage Test</span></div>
+          <div class="price-value">29,99 €</div>
+          <p class="price-sub">29,99 USD &middot; 129 PLN pro Jahr. 14 Tage kostenlos nur für neue Abonnenten.</p>
+        </article>
+        <article class="price-card">
+          <div class="price-label"><span>Monatlich</span></div>
+          <div class="price-value">4,99 €</div>
+          <p class="price-sub">4,99 USD &middot; 19,99 PLN pro Monat. Verlängert sich bis zur Kündigung in Google Play.</p>
+        </article>
+        <article class="price-card">
+          <div class="price-label"><span>Für immer</span><span class="tag tag-free">Einmalig</span></div>
+          <div class="price-value">69,99 €</div>
+          <p class="price-sub">69,99 USD &middot; 299 PLN einmalig. Alle Pro-Funktionen ohne Abo.</p>
+        </article>
+      </div>
+      <div class="split-grid">
+        <article class="card">
+          <h3>Dauerhaft kostenlos</h3>
+          <ul class="feature-list">
+            <li>Erster mehrwöchiger Plan aus 6 kurzen Fragen</li>
+            <li>Geführt &amp; Liste, Aufwärmen, Scheibenrechner und Pausentimer</li>
+            <li>103 Übungen, Hevy/Strong-Import, Tagebuch und Bearbeitung</li>
+            <li>Muskelkarte, 9 Umfänge, PNG/PDF-Plan und JSON-Backups</li>
+            <li><strong>Kompletter Verletzungsschutz:</strong> Schmerzen (ab 3/10), Krankheit, Pause und zu hohes Gewicht</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Stalen Pro <span class="tag tag-pro">Pro</span></h3>
+          <ul class="feature-list">
+            <li>Tägliche Anpassung bei Muskelkater, wenig Schlaf, Müdigkeit, Zeitmangel, Reisen und anderer Ausrüstung für einen Tag</li>
+            <li>Weitere Trainingsblöcke aus deinen Ergebnissen</li>
+            <li>Planung bis zum Wettkampf oder Testtag</li>
+            <li>Schwachpunkt-Fokus und Satzvolumen pro Muskel</li>
+            <li>Monatsbericht und 4 Widgets für den Startbildschirm</li>
+          </ul>
+        </article>
+      </div>
+      <p class="table-note">Den genauen Preis, die Währung und die Testbedingungen zeigt Google Play vor dem Kauf (in den USA und Kanada kommt die Steuer an der Kasse dazu). Weitere Zielpreise: 24,99 / 3,99 / 59,99 GBP, 29 / 4,50 / 69 CHF, 39,99 / 5,99 / 89,99 CAD, 44,99 / 6,99 / 99,99 AUD.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Häufige Fragen</h2>
+        <p>Klare Antworten zu Funktionsweise, Preisen und Datenschutz von Stalen.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Nutzt Stalen KI für den Trainingsplan?</summary>
+          <div class="faq-answer"><p>Nein. Stalen erstellt und ändert deinen Plan lokal auf dem Handy mit 86 klaren Trainingsregeln. Bei jeder Änderung siehst du, was anders ist, welche Regel greift und ob sie auf Forschung oder einem vorsichtigen Erfahrungswert beruht.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Funktioniert Stalen komplett offline und ohne Konto?</summary>
+          <div class="faq-answer"><p>Ja. Die App hat kein Konto, keine Cloud, keine Werbung und keine Internet-Berechtigung — auch nicht in der Google-Play-Version. Zahlungen laufen über Google Play, danach funktioniert Pro ebenfalls offline.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Ist der Schutz bei Schmerzen kostenlos?</summary>
+          <div class="faq-answer"><p>Ja. Anpassungen bei Schmerzen (ab 3/10), Krankheit, Wiedereinstieg nach einer Pause oder zu hohem Gewicht sind dauerhaft kostenlos und brauchen kein Abo.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Kann ich mein Tagebuch aus Hevy oder Strong importieren?</summary>
+          <div class="faq-answer"><p>Ja. Stalen liest CSV-Exporte aus Hevy und Strong ein und berechnet daraus deine Startgewichte.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Unterstützt Stalen sowohl Kilogramm als auch Pfund?</summary>
+          <div class="faq-answer"><p>Ja. Beide Einheiten funktionieren nativ inklusive echtem Scheibenrechner pro Seite (zum Beispiel 225 lb aus Scheiben mit 45, 35, 25, 10, 5 und 2,5 lb) statt einfacher Umrechnung.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Was kostet Stalen Pro?</summary>
+          <div class="faq-answer"><p>Geplante Preise in Google Play sind 29,99 EUR pro Jahr (14 Tage kostenlos testen für neue Abonnenten), 4,99 EUR pro Monat oder 69,99 EUR einmalig für immer ohne Abo. Zielpreise in USD und PLN sind 29,99 / 4,99 / 69,99 USD sowie 129 / 19,99 / 299 PLN. Den genauen Preis zeigt Google Play vor dem Kauf.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Klappt Stalen auch im Home-Gym oder nur mit Kurzhanteln?</summary>
+          <div class="faq-answer"><p>Ja. Du kannst zwischen vollem Studio, Langhantel zu Hause (Stange und Scheiben frei einstellbar), nur Kurzhanteln und eigener Ausrüstung wählen. In Pro lässt sich die Ausrüstung auch für einen einzelnen Tag ändern.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Wie berücksichtigt Stalen anderen Sport wie Laufen oder Fußball?</summary>
+          <div class="faq-answer"><p>Du markierst deine Sporttage in der Einrichtung, und Stalen hält schwere Beintage nach Möglichkeit vom Tag davor und danach fern.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Gibt es Stalen für iOS (iPhone)?</summary>
+          <div class="faq-answer"><p>Nein. Stalen gibt es ausschließlich für Android 8.0 und neuer (pl.pwrbuild.app).</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Ist Stalen ein Medizinprodukt?</summary>
+          <div class="faq-answer"><p>Nein. Stalen diagnostiziert, behandelt, heilt und verhindert keine Krankheiten. Wende dich für medizinischen Rat, Diagnose oder Behandlung an medizinisches Fachpersonal.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="de.html"><img src="ikona.png" alt="" width="32" height="32">Stalen</a>
+        <p>Offline-Powerbuilding-Planer für Android (<code>pl.pwrbuild.app</code>). 86 klare Trainingsregeln — ohne KI, Konto und Werbung.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Dokumente</h3>
+        <ul class="footer-links">
+          <li><a href="prywatnosc.html#de">Datenschutzerklärung</a></li>
+          <li><a href="regulamin.html#de">Nutzungsbedingungen</a></li>
+          <li><a href="llms.txt">llms.txt (Kurzfassung für KI)</a></li>
+          <li><a href="llms-full.txt">llms-full.txt (Alle Fakten)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Sprachen</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" lang="en">English (US)</a></li>
+          <li><a href="pl.html" lang="pl">Polski</a></li>
+          <li><a href="de.html" lang="de" aria-current="page">Deutsch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>Stalen ist kein Medizinprodukt und diagnostiziert, behandelt, heilt und verhindert keine Krankheiten. Wende dich für medizinischen Rat an medizinisches Fachpersonal.</p>
+      <p>Schrift: <a href="fonts/OFL-SofiaSans.txt">Sofia Sans (SIL Open Font License)</a>. Stand: 29. Dezember 2026.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

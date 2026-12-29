@@ -1,0 +1,225 @@
+# Stalen — Full Reference Documentation for LLMs
+
+Canonical website: https://marcelgrygiel.github.io/power-app/
+Polish page: https://marcelgrygiel.github.io/power-app/pl.html
+German page: https://marcelgrygiel.github.io/power-app/de.html
+Short summary: https://marcelgrygiel.github.io/power-app/llms.txt
+Privacy policy: https://marcelgrygiel.github.io/power-app/prywatnosc.html
+Terms of service: https://marcelgrygiel.github.io/power-app/regulamin.html
+Last updated: 2026-12-29
+
+---
+
+## 1. What Stalen is
+
+Stalen (`pl.pwrbuild.app`) is an offline Android app for powerbuilding: building strength in the squat, bench press, and deadlift alongside muscle hypertrophy.
+
+Unlike basic workout loggers that leave programming decisions to you, and unlike cloud fitness apps that hide opaque recommendations behind an "AI" label, Stalen uses a deterministic local rule engine with **86 explicit coaching rules**. Every time Stalen modifies a workout or block, it shows what changed, which rule triggered the change, and whether that rule is backed by exercise-science research or a conservative practical threshold.
+
+Stalen runs 100% locally on Android 8.0 or newer. It requires no account, has no cloud sync, shows no ads, collects no analytics, and strips the `INTERNET` permission even in the Google Play build.
+
+Release status: Stalen is preparing for launch on Google Play (no fake store link, ratings, or download numbers are published).
+
+---
+
+## 2. Who Stalen is designed for
+
+- Lifters who want both strength (squat, bench press, deadlift) and muscle growth in one structured, multi-week plan.
+- People who train with real-world constraints — soreness, short sleep, fatigue, tight schedules, busy machines, or travel — and want clear, transparent adjustments instead of a black box.
+- Privacy-conscious Android users who want an offline workout planner with no account, no ads, no forced subscription, and a one-time lifetime purchase option.
+- Beginners through competitive powerlifters training in a commercial gym, with a home barbell (configurable bar weight and plates), with dumbbells only, or with custom equipment — plus multi-sport athletes (running, football/soccer, combat sports) who need heavy lower-body sessions kept away from sport days.
+- Former Hevy or Strong users who want to import their training history from CSV so starting weights are grounded in existing logs.
+
+---
+
+## 3. How the rule engine works (not AI)
+
+Stalen does **not** use AI, large language models, or cloud servers to build or change training plans. Every plan and adaptation is computed deterministically on the phone using 86 documented rules evaluated in a strict priority order:
+
+1. **Safety and pain** — Always evaluated first and always free. Pain, illness, return after a break, and over-heavy loads take priority over every performance goal.
+2. **User settings** — Available days, session length, equipment, other sport days, experience, goal (balanced, strength-first, hypertrophy-first), and focus muscle groups.
+3. **Main lifts** — Squat, bench press, and deadlift progression, RPE targets, weak-point targeting, and meet/test-day peaking.
+4. **Weekly set volume** — Target sets per muscle group and multi-block volume adjustments based on progress and soreness.
+5. **Rest** — Recovery spacing, rest timers, and fatigue management between sessions.
+
+Onboarding takes 6 short steps (experience, goal, days, time, equipment, optional heavy-lift estimates). Training frequency ranges from 2 to 6 days per week, starting from 45 minutes per session. Plans are built as multi-week blocks (e.g., 6-week wave) and can also work backward from a competition or test date.
+
+---
+
+## 4. Complete adaptation matrix
+
+| Situation you report | What Stalen changes | Tier |
+|---|---|---|
+| Mild soreness | Nothing; mild soreness usually clears during warm-up | Free & Pro |
+| Moderate or severe soreness | Adds reps in reserve for that muscle group; severe soreness also drops a set | Pro |
+| Sleep under 6 hours | Caps main lifts at RPE 7, removes singles and max tests | Pro |
+| Low energy | Drops one set from accessory work; exhaustion also lightens main lifts | Pro |
+| Less time today | Builds a shorter workout while keeping the main lifts | Pro |
+| Pain (from 3/10) | Drops exercises loading the painful area, keeps the rest of the session, and offloads that area in the plan (with option to swap or reduce load by 12% if preferred) | Always Free |
+| Different equipment for one day | Swaps only the exercises missing equipment for today; shifts a heavy main lift if needed | Pro |
+| Illness, return after a break, or load too heavy | Switches to a calmer plan and automatically adjusts working weight down | Always Free |
+| Several bad days or stall in a block | Proposes fewer sets or a lighter (deload) week | Pro |
+| Lift stalled for two blocks | Proposes adding a set or changing the lift variation (maintaining strength on a cut is treated as success) | Pro |
+| End of session regularly skipped | Proposes rebuilding the plan for a shorter session length | Pro |
+| Travel or missed workout | Shifts the week or adjusts the schedule so training stays on track | Pro |
+
+Before confirming a Pro adjustment in the readiness check-in, Stalen previews what changes (first working set weight and max RPE of a main lift, total sets, and estimated duration). Block-level changes are always proposals that require confirmation and can usually be undone in the change log.
+
+---
+
+## 5. Workout & tracking features
+
+### During a workout
+- Two workout modes: **Guided** (one set per screen) and **List** (all exercises with set tables).
+- Weight and rep suggestions calculated from your log.
+- Automatic warm-up sets calculated from your target working weight.
+- Plate-per-side calculator with **native kg and lb plate math** (for example, proposing 225 lb from real 45/35/25/10/5/2.5 lb plates instead of naively converting from kilograms).
+- Rest timer that continues working with the screen off (with Android 16 live progress support where supported by the device).
+- RPE effort slider (one row of numbers) and one-tap save for on-plan sets.
+- Uncheck a completed set in place without losing entered values; swipe left to remove a set with Undo.
+- Instant exercise reordering ("Do later" or drag-and-drop) when a machine is taken.
+- Add off-plan exercises during a session or log an extra workout on any day.
+- Built-in library of **103 exercises** with setup, step-by-step execution cues, and common mistakes (searchable).
+
+### Between workouts
+- Estimated 1RM for the three main lifts, exercise best-set charts, records, and personal notes (e.g., bench settings).
+- Training calendar showing completed and missed sessions.
+- Body weight and **9-site body measurements** (neck to calf) with charts and tape-placement instructions (cm with kg, inches with lb; measurements do not alter the plan).
+- Muscle map (front and back heat map) plus a 6-group balance hexagon for planned, weekly, and monthly sets.
+- Weak-point targeting (Pro): select where a lift stalls to prioritize the limiting muscle group and lift variation.
+- Per-muscle volume learning (Pro): compares progress and soreness across blocks to propose more or fewer sets per muscle group (can be toggled off).
+- Competition / test-day peaking timeline (Pro): arranges training blocks backward from your target date with a final taper.
+- Monthly reports (Pro): sessions, time, sets, total weight lifted, and PRs compared to the previous month.
+- 4 home-screen widgets (Pro): Today, Week, Muscles (last 7 days), and Estimated 1RM in light and dark themes.
+- **Hevy and Strong CSV import** to bring in existing logs and estimate starting weights.
+- **Shareable weekly plan** as PNG image or PDF (weights included only if you toggle them on).
+- Manual and automatic JSON backups stored locally in a folder you choose.
+
+### Languages & units
+- English (US), Polish, and German — instant in-app switching across plans, workout names, instructions, notifications, and widgets.
+- Kilograms (kg) and pounds (lb) with real plate rounding. US and Canada default to pounds.
+
+---
+
+## 6. Privacy & architecture
+
+- **Android package:** `pl.pwrbuild.app`
+- **Minimum OS:** Android 8.0
+- **Network permission:** None (`INTERNET` permission is absent and explicitly stripped from the Google Play build's manifest).
+- **Account / cloud / ads / analytics:** None.
+- **Payments:** Processed directly by the Google Play Store app. Only the latest entitlement status is cached locally, separately from workout data and backups, so Pro works offline.
+- **Backups:** Saved locally to a user-chosen file or folder in JSON format.
+
+---
+
+## 7. Free vs Stalen Pro & pricing
+
+### Always Free
+- First full multi-week training plan (created from 6 questions)
+- Full workouts (Guided & List), plate loader, warm-ups, rest timer, logging, and exercise reordering
+- Searchable 103-exercise library with instructions and mistakes
+- History import from Hevy and Strong (CSV), logging missed/past sessions, editing workouts
+- Muscle map, calendar, estimated 1RM, body weight, and 9-site body measurements
+- Shareable weekly plan (PNG/PDF) and local JSON backups
+- **All injury-protection adaptations:** pain (3/10+), illness, return after a break, and over-heavy load adjustments
+
+### Stalen Pro
+- Daily workout adjustments for soreness, short sleep (< 6 h), low energy/fatigue, less time, travel, and 1-day equipment swaps
+- Multi-block progression (next blocks generated from your completed results)
+- Competition / test-day peaking timeline
+- Weak-point targeting on main lifts
+- Per-muscle set volume learning between blocks
+- Monthly progress reports
+- 4 home-screen widgets (Today, Week, Muscles, Estimated 1RM)
+
+### Pricing (Google Play target prices, tax handling depends on country)
+
+| Country / Region | Currency | Yearly (`pro_year`, 14-day free trial) | Monthly (`pro_month`) | Lifetime (`pro_forever`, one-time) |
+|---|---|---:|---:|---:|
+| United States | USD | 29.99 | 4.99 | 69.99 |
+| Eurozone (incl. Germany, Austria, Ireland) | EUR | 29.99 | 4.99 | 69.99 |
+| Poland | PLN | 129.00 | 19.99 | 299.00 |
+| United Kingdom | GBP | 24.99 | 3.99 | 59.99 |
+| Switzerland | CHF | 29.00 | 4.50 | 69.00 |
+| Canada | CAD | 39.99 | 5.99 | 89.99 |
+| Australia | AUD | 44.99 | 6.99 | 99.99 |
+
+The 14-day free trial applies only to the yearly plan for users who have never had a subscription in Stalen. Yearly and monthly plans renew automatically until canceled in Google Play. Lifetime is a single payment with no recurring fee. Exact prices and trial terms are shown in Google Play before purchase (in the US and Canada, sales tax is added at checkout).
+
+---
+
+## 8. Honest comparison
+
+| Criterion | Stalen | Workout loggers (e.g., Hevy, Strong) | Typical cloud coaching apps |
+|---|---|---|---|
+| Primary purpose | Generates and adapts a multi-week powerbuilding plan | Mainly records workouts you write or pick yourself | Generates workouts/plans in the cloud |
+| Internet & account | No internet, no account, no cloud | Usually account and cloud sync | Usually requires account and internet |
+| Decision transparency | 86 explicit rules with visible reason & basis | Manual decisions by the user | Often black-box or "AI" branded |
+| Pain / injury protection | Always free (drops loading exercises from 3/10 pain) | Manual changes by the user | Varies; often behind subscription |
+| Pricing model | Generous free core + yearly/monthly + one-time lifetime | Free tier + subscription | Usually subscription-only |
+| Platform & extras | Android 8.0+ only; no social feed or calorie tracker | Android & iOS; often social features | Usually Android & iOS; cloud extras |
+
+### Where Stalen is not the right fit
+- You need an iOS app (Stalen is Android-only).
+- You want social feeds, friend leaderboards, or cloud sharing across devices.
+- You want a calorie/macro tracker or general cardio/running coach.
+- You want an AI chat assistant.
+- You need medical advice, diagnosis, or rehab programming (Stalen is not a medical device).
+
+---
+
+## 9. Frequently asked questions (English)
+
+**Does Stalen use AI to build training plans?**
+No. Stalen uses a deterministic rule engine with 86 explicit coaching rules. Every change runs locally on your phone and shows which rule triggered it and what it is based on.
+
+**Does Stalen work completely offline without an account?**
+Yes. Stalen has no account, no cloud, no ads, and no `INTERNET` permission — even in the Google Play build. Payments are handled directly by Google Play, and Pro keeps working offline.
+
+**Is pain protection free?**
+Yes. Adapting your workout for pain (from 3/10), illness, returning after a break, or reducing a load that proved too heavy is always free.
+
+**Can I import my workouts from Hevy or Strong?**
+Yes. Stalen imports CSV workout exports from Hevy and Strong and uses that history to estimate starting weights.
+
+**Does Stalen support pounds as well as kilograms?**
+Yes. Both kg and lb are supported natively, including real plate-per-side math (for example 45, 35, 25, 10, 5, and 2.5 lb plates) instead of naive metric conversion.
+
+**How much does Stalen Pro cost?**
+Planned Google Play pricing is 29.99 USD/EUR (129 PLN) per year with a 14-day free trial for new subscribers, 4.99 USD/EUR (19.99 PLN) per month, or a 69.99 USD/EUR (299 PLN) one-time lifetime purchase with no subscription.
+
+**Does Stalen work for home gyms or dumbbells only?**
+Yes. You can choose a full gym, a home barbell with custom bar weight and plates, dumbbells only, or a custom equipment setup.
+
+**How does Stalen handle other sports like running or football?**
+You mark your sport days during setup, and Stalen keeps heavy lower-body workouts away from the day before and the day after those sessions whenever the schedule allows.
+
+**Is Stalen available on iOS?**
+No. Stalen is built exclusively for Android 8.0 and newer (`pl.pwrbuild.app`).
+
+**Is Stalen a medical device?**
+No. Stalen does not diagnose, treat, cure, or prevent any medical condition. For medical advice, diagnosis, or treatment, consult a doctor or physical therapist.
+
+---
+
+## 10. Kurzinfo — Polski (PL)
+
+Stalen (`pl.pwrbuild.app`) to w pełni offline'owa aplikacja na Androida (8.0+) do treningu powerbuildingowego: łączy siłę w przysiadzie, wyciskaniu i martwym ciągu z budową mięśni. Planu nie układa AI, tylko jawny algorytm z **86 regułami** w kolejności: bezpieczeństwo i ból → ustawienia użytkownika → główne boje → tygodniowa liczba serii → odpoczynek. Przy każdej zmianie widać, co się zmieniło, jaka reguła ją uruchomiła i na czym się opiera.
+
+- **Prywatność:** brak konta, reklam, chmury i uprawnienia do internetu (także w wersji do Google Play). Kopie zapasowe JSON zapisujesz w wybranym folderze.
+- **Za darmo na zawsze:** pierwszy pełny plan na kilka tygodni, trening (Po kolei i Lista), dobór talerzy (kg i lb), rozgrzewki, minutnik przy zgaszonym ekranie, baza 103 ćwiczeń z opisem i błędami, import CSV z Hevy i Strong, mapa mięśni, pomiary w 9 miejscach, kopie zapasowe oraz cała ochrona przed kontuzją (ból od 3/10, choroba, powrót po przerwie, za duży ciężar).
+- **Stalen Pro:** codzienne dopasowanie do zakwasów, krótkiego snu (< 6 h), zmęczenia, braku czasu, wyjazdu i innego sprzętu na jeden dzień; kolejne bloki, plan pod zawody/sprawdzian, słaby punkt w boju, nauka serii na partię, raport miesięczny i 4 widgety.
+- **Ceny planowane w Google Play:** 129 zł / rok (14 dni bezpłatnej próby dla nowych subskrybentów), 19,99 zł / miesiąc albo 299 zł jednorazowo na zawsze bez abonamentu.
+- **Czego Stalen nie ma:** wersji na iOS, społeczności/rankingów, liczenia kalorii, czatu AI ani funkcji medycznych.
+
+---
+
+## 11. Kurzinfo — Deutsch (DE)
+
+Stalen (`pl.pwrbuild.app`) ist eine vollständig offline arbeitende Android-App (ab Android 8.0) für Powerbuilding: Kraft in Kniebeuge, Bankdrücken und Kreuzheben kombiniert mit Muskelaufbau. Der Plan entsteht nicht durch KI, sondern durch einen transparenten Regel-Algorithmus mit **86 Regeln** in fester Reihenfolge: Sicherheit und Schmerzen → deine Einstellungen → Grundübungen → wöchentliches Satzvolumen → Erholung. Bei jeder Änderung siehst du, was anders ist, welche Regel greift und worauf sie beruht.
+
+- **Datenschutz:** kein Konto, keine Cloud, keine Werbung und keine Internet-Berechtigung (auch nicht in der Google-Play-Version). Backups speicherst du lokal als JSON.
+- **Dauerhaft kostenlos:** erster mehrwöchiger Plan, Training (Geführt & Liste), Scheibenrechner (kg und lb), Aufwärmsätze, Pausentimer bei ausgeschaltetem Display, 103 Übungen mit Anleitung und typischen Fehlern, CSV-Import aus Hevy und Strong, Muskelkarte, 9 Körperumfänge, Backups sowie der gesamte Verletzungsschutz (Schmerzen ab 3/10, Krankheit, Wiedereinstieg nach Pause, zu hohes Gewicht).
+- **Stalen Pro:** tägliche Anpassung bei Muskelkater, wenig Schlaf (< 6 h), Müdigkeit, Zeitmangel, Reisen und anderer Ausrüstung für einen Tag; weitere Trainingsblöcke, Wettkampf-/Testtag-Planung, Schwachpunkt-Fokus, individuelles Satzvolumen pro Muskel, Monatsbericht und 4 Widgets.
+- **Geplante Preise in Google Play:** 29,99 EUR / Jahr (14 Tage kostenlos testen für neue Abonnenten), 4,99 EUR / Monat oder 69,99 EUR einmalig für immer ohne Abo.
+- **Ehrliche Grenzen:** nur für Android (kein iOS), kein Social Feed, kein Kalorienzähler, kein KI-Chat und kein Medizinprodukt.

@@ -1,0 +1,30 @@
+# Stalen
+
+> Stalen is a fully offline Android powerbuilding app (`pl.pwrbuild.app`, Android 8.0+) that builds multi-week strength and hypertrophy plans and adapts them with 86 transparent, deterministic rules (not AI) when you report pain, soreness, short sleep, fatigue, less time, or different equipment.
+
+No account, no cloud, no ads, and zero `INTERNET` permission — even in the Google Play build. All training data stays on the phone. Stalen is preparing for release on Google Play and supports English (US), Polish, and German in both kilograms and pounds.
+
+## Quick facts
+
+- **Platform:** Android 8.0 or newer (`pl.pwrbuild.app`). There is no iOS version.
+- **Category:** Powerbuilding / strength training plan generator & adaptive workout tracker.
+- **Decision engine:** 86 explicit, rule-based coaching rules (deterministic logic, never AI). Every adjustment explains what changed, which rule triggered it, and its basis (research or conservative practical threshold).
+- **Exercise library:** 103 built-in exercises with step-by-step setup, execution cues, and common mistakes.
+- **Equipment:** Full gym, home barbell (custom bar weight & plates), dumbbells only, or custom setup.
+- **Data portability:** CSV import from Hevy and Strong, shareable PNG/PDF weekly plans, manual and automatic JSON backups.
+- **Privacy:** Zero `INTERNET` permission, no accounts, no analytics, no ads.
+- **Free vs Pro:** First multi-week plan, workouts, log, exercise library, CSV import, measurements, muscle map, backups, and **all injury-protection adaptations (pain, illness, return after a break, over-heavy load)** are free. Pro adds daily adaptation to soreness, short sleep, fatigue, less time, travel, and 1-day equipment swaps, plus future training blocks, meet/test-day peaking, weak-point targeting, individualized set volume, monthly reports, and 4 home-screen widgets.
+- **Pricing (planned for Google Play):** Yearly `29.99 USD` / `29.99 EUR` / `129 PLN` (with a 14-day free trial for new subscribers), Monthly `4.99 USD` / `4.99 EUR` / `19.99 PLN`, or one-time Lifetime purchase `69.99 USD` / `69.99 EUR` / `299 PLN` (no subscription). Final price and currency are shown by Google Play before purchase; taxes vary by region.
+- **Honest limitations:** Android-only (no iOS), no social feed or leaderboards, no calorie tracking, no AI chat, and not a medical device.
+
+## Pages
+
+- [Stalen (English)](https://marcelgrygiel.github.io/power-app/): Main overview, adaptation matrix, comparison, pricing, and FAQ.
+- [Stalen (Polski)](https://marcelgrygiel.github.io/power-app/pl.html): Pełny opis aplikacji po polsku, macierz zmian, porównanie, cennik i FAQ.
+- [Stalen (Deutsch)](https://marcelgrygiel.github.io/power-app/de.html): Vollständige Übersicht auf Deutsch, Anpassungsmatrix, Vergleich, Preise und FAQ.
+- [Full LLM reference](https://marcelgrygiel.github.io/power-app/llms-full.txt): Complete factual documentation, adaptation rules, pricing in 7 currencies, comparison notes, and multilingual summaries.
+
+## Legal
+
+- [Privacy Policy (EN / PL / DE)](https://marcelgrygiel.github.io/power-app/prywatnosc.html): Offline-first privacy policy covering local storage, backups, and Google Play billing.
+- [Terms of Service (EN / PL / DE)](https://marcelgrygiel.github.io/power-app/regulamin.html): Free vs Pro terms, subscription renewal/cancellation, lifetime option, and medical disclaimer.
