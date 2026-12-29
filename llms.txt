@@ -1,12 +1,12 @@
 # Stalen
 
-> Stalen is a fully offline Android powerbuilding app (`pl.pwrbuild.app`, Android 8.0+) that builds multi-week strength and hypertrophy plans and adapts them with 86 transparent, deterministic rules (not AI) when you report pain, soreness, short sleep, fatigue, less time, or different equipment.
+> Stalen is a fully offline Android powerbuilding app (`pl.stalen.app`, Android 8.0+) that builds multi-week strength and hypertrophy plans and adapts them with 86 transparent, deterministic rules (not AI) when you report pain, soreness, short sleep, fatigue, less time, or different equipment.
 
 No account, no cloud, no ads, and zero `INTERNET` permission — even in the Google Play build. All training data stays on the phone. Stalen is preparing for release on Google Play and supports English (US), Polish, and German in both kilograms and pounds.
 
 ## Quick facts
 
-- **Platform:** Android 8.0 or newer (`pl.pwrbuild.app`). There is no iOS version.
+- **Platform:** Android 8.0 or newer (`pl.stalen.app`). There is no iOS version.
 - **Category:** Powerbuilding / strength training plan generator & adaptive workout tracker.
 - **Decision engine:** 86 explicit, rule-based coaching rules (deterministic logic, never AI). Every adjustment explains what changed, which rule triggered it, and its basis (research or conservative practical threshold).
 - **Exercise library:** 103 built-in exercises with step-by-step setup, execution cues, and common mistakes.

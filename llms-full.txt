@@ -12,7 +12,7 @@ Last updated: 2026-12-29
 
 ## 1. What Stalen is
 
-Stalen (`pl.pwrbuild.app`) is an offline Android app for powerbuilding: building strength in the squat, bench press, and deadlift alongside muscle hypertrophy.
+Stalen (`pl.stalen.app`) is an offline Android app for powerbuilding: building strength in the squat, bench press, and deadlift alongside muscle hypertrophy.
 
 Unlike basic workout loggers that leave programming decisions to you, and unlike cloud fitness apps that hide opaque recommendations behind an "AI" label, Stalen uses a deterministic local rule engine with **86 explicit coaching rules**. Every time Stalen modifies a workout or block, it shows what changed, which rule triggered the change, and whether that rule is backed by exercise-science research or a conservative practical threshold.
 
@@ -103,7 +103,7 @@ Before confirming a Pro adjustment in the readiness check-in, Stalen previews wh
 
 ## 6. Privacy & architecture
 
-- **Android package:** `pl.pwrbuild.app`
+- **Android package:** `pl.stalen.app`
 - **Minimum OS:** Android 8.0
 - **Network permission:** None (`INTERNET` permission is absent and explicitly stripped from the Google Play build's manifest).
 - **Account / cloud / ads / analytics:** None.
@@ -196,7 +196,7 @@ Yes. You can choose a full gym, a home barbell with custom bar weight and plates
 You mark your sport days during setup, and Stalen keeps heavy lower-body workouts away from the day before and the day after those sessions whenever the schedule allows.
 
 **Is Stalen available on iOS?**
-No. Stalen is built exclusively for Android 8.0 and newer (`pl.pwrbuild.app`).
+No. Stalen is built exclusively for Android 8.0 and newer (`pl.stalen.app`).
 
 **Is Stalen a medical device?**
 No. Stalen does not diagnose, treat, cure, or prevent any medical condition. For medical advice, diagnosis, or treatment, consult a doctor or physical therapist.
@@ -205,7 +205,7 @@ No. Stalen does not diagnose, treat, cure, or prevent any medical condition. For
 
 ## 10. Kurzinfo — Polski (PL)
 
-Stalen (`pl.pwrbuild.app`) to w pełni offline'owa aplikacja na Androida (8.0+) do treningu powerbuildingowego: łączy siłę w przysiadzie, wyciskaniu i martwym ciągu z budową mięśni. Planu nie układa AI, tylko jawny algorytm z **86 regułami** w kolejności: bezpieczeństwo i ból → ustawienia użytkownika → główne boje → tygodniowa liczba serii → odpoczynek. Przy każdej zmianie widać, co się zmieniło, jaka reguła ją uruchomiła i na czym się opiera.
+Stalen (`pl.stalen.app`) to w pełni offline'owa aplikacja na Androida (8.0+) do treningu powerbuildingowego: łączy siłę w przysiadzie, wyciskaniu i martwym ciągu z budową mięśni. Planu nie układa AI, tylko jawny algorytm z **86 regułami** w kolejności: bezpieczeństwo i ból → ustawienia użytkownika → główne boje → tygodniowa liczba serii → odpoczynek. Przy każdej zmianie widać, co się zmieniło, jaka reguła ją uruchomiła i na czym się opiera.
 
 - **Prywatność:** brak konta, reklam, chmury i uprawnienia do internetu (także w wersji do Google Play). Kopie zapasowe JSON zapisujesz w wybranym folderze.
 - **Za darmo na zawsze:** pierwszy pełny plan na kilka tygodni, trening (Po kolei i Lista), dobór talerzy (kg i lb), rozgrzewki, minutnik przy zgaszonym ekranie, baza 103 ćwiczeń z opisem i błędami, import CSV z Hevy i Strong, mapa mięśni, pomiary w 9 miejscach, kopie zapasowe oraz cała ochrona przed kontuzją (ból od 3/10, choroba, powrót po przerwie, za duży ciężar).
@@ -217,7 +217,7 @@ Stalen (`pl.pwrbuild.app`) to w pełni offline'owa aplikacja na Androida (8.0+) 
 
 ## 11. Kurzinfo — Deutsch (DE)
 
-Stalen (`pl.pwrbuild.app`) ist eine vollständig offline arbeitende Android-App (ab Android 8.0) für Powerbuilding: Kraft in Kniebeuge, Bankdrücken und Kreuzheben kombiniert mit Muskelaufbau. Der Plan entsteht nicht durch KI, sondern durch einen transparenten Regel-Algorithmus mit **86 Regeln** in fester Reihenfolge: Sicherheit und Schmerzen → deine Einstellungen → Grundübungen → wöchentliches Satzvolumen → Erholung. Bei jeder Änderung siehst du, was anders ist, welche Regel greift und worauf sie beruht.
+Stalen (`pl.stalen.app`) ist eine vollständig offline arbeitende Android-App (ab Android 8.0) für Powerbuilding: Kraft in Kniebeuge, Bankdrücken und Kreuzheben kombiniert mit Muskelaufbau. Der Plan entsteht nicht durch KI, sondern durch einen transparenten Regel-Algorithmus mit **86 Regeln** in fester Reihenfolge: Sicherheit und Schmerzen → deine Einstellungen → Grundübungen → wöchentliches Satzvolumen → Erholung. Bei jeder Änderung siehst du, was anders ist, welche Regel greift und worauf sie beruht.
 
 - **Datenschutz:** kein Konto, keine Cloud, keine Werbung und keine Internet-Berechtigung (auch nicht in der Google-Play-Version). Backups speicherst du lokal als JSON.
 - **Dauerhaft kostenlos:** erster mehrwöchiger Plan, Training (Geführt & Liste), Scheibenrechner (kg und lb), Aufwärmsätze, Pausentimer bei ausgeschaltetem Display, 103 Übungen mit Anleitung und typischen Fehlern, CSV-Import aus Hevy und Strong, Muskelkarte, 9 Körperumfänge, Backups sowie der gesamte Verletzungsschutz (Schmerzen ab 3/10, Krankheit, Wiedereinstieg nach Pause, zu hohes Gewicht).
